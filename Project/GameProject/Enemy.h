@@ -9,6 +9,7 @@ private:
 
     bool m_flip;
     int m_hp;
+    int m_maxHp;
     bool m_is_ground;
 
     int m_down_cnt;
@@ -33,6 +34,7 @@ public:
 
     // HPæ“¾
     int GetHp();
+    int GetMaxHp();
 
     // ƒ_ƒ[ƒWˆ—
     void Damage(int damage);

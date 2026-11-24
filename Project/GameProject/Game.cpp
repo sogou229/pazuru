@@ -58,10 +58,11 @@ Game::Game() :Base(eType_Scene)
 			m_isSelected[y][x] = false;
 		}
 	}
+
+	m_enemy = new Enemy(CVector2D(960, 540));
+
 	new HpBar(false, 100);
 	new HpBar(true, 100);
-
-	new Enemy(CVector2D(960, 540));
 }
 
 void Game::Update()
@@ -210,12 +211,30 @@ void Game::Update()
 				m_comboTimer = m_comboLimit;
 			}
 
-			// コンボに応じた倍率
-			float multiplier = 1.0f + (m_combo - 1) * 0.1f;
+			// 敵への基本ダメージ
+			int damage = erasedCount * 5;
 
+			// コンボ倍率
+			float multiplier = 1.0f;
+
+			if (m_combo > 0)
+			{
+				multiplier += (m_combo - 1) * 0.1f;
+			}
+
+			// 最大1.5倍
 			if (multiplier > 1.5f)
 			{
 				multiplier = 1.5f;
+			}
+
+			// 最終ダメージ
+			damage = (int)(damage * multiplier);
+
+			// 敵にダメージ
+			if (m_enemy != nullptr)
+			{
+				m_enemy->Damage(damage);
 			}
 
 			// スコア加算
@@ -373,8 +392,8 @@ void Game::Draw()
 			if (m_isSelected[y][x])
 			{
 				Utility::DrawQuad(
-					CVector2D(pos.x - size / 2, pos.y - size / 2),
-					CVector2D(size, size),
+					CVector2D(pos.x - tsumSize / 2, pos.y - tsumSize / 2),
+					CVector2D(tsumSize, tsumSize),
 					CVector4D(1, 1, 0, 0.4f));
 			}
 		}

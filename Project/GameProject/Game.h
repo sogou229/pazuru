@@ -1,5 +1,6 @@
 #pragma once
 #include "Base/Base.h"
+#include"Enemy.h"
 
 class Game :public Base 
 {
@@ -14,6 +15,9 @@ class Game :public Base
 	CImage m_ƒTƒ‹;
 
 	CImage m_img;
+	
+	//“G
+	Enemy* m_enemy = nullptr;
 
 	//”Õ–Ê‚Ì”z’uî•ñ
 	static const int ROW = 6;
