@@ -7,6 +7,9 @@ private:
 
     CImage m_img;
 
+    //“G‚ÌHPƒo[‰æ‘œ
+    CImage m_hpBarImg;
+
     bool m_flip;
     int m_hp;
     int m_maxHp;

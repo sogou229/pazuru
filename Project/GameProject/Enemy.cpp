@@ -11,6 +11,13 @@ Enemy::Enemy(const CVector2D&pos) : Base(eType_Enemy)
     m_img.SetSize(75, 75);
     m_img.SetPos(CVector2D(960, 540));
     //m_img.ChangeAnimation(0);
+     
+    //HPバー画像設定
+    m_hpBarImg.Load("Image/EnemyHp.png");
+    m_hpBarImg.SetSize(650, 214);
+    m_hpBarImg.SetCenter(128, 42);
+    m_hpBarImg.SetPos(CVector2D(960, 186.5f));
+
     // 初期設定
     m_flip = false;
     m_is_ground = true;
@@ -86,17 +93,13 @@ void Enemy::Update()
 // 描画処理
 void Enemy::Draw()
 {
-    //敵の描画
+    // 敵の描画
     m_img.Draw();
 
-    //HPバーの位置と大きさ
-    CVector2D hpPos(635, 80);
-    CVector2D hpSize(650, 30);
-
-    //HPの割合
+    // HPの割合
     float hpRate = (float)m_hp / m_maxHp;
 
-    //0から1の範囲に制限
+    // 0～1に制限
     if (hpRate < 0.0f)
     {
         hpRate = 0.0f;
@@ -105,21 +108,33 @@ void Enemy::Draw()
     {
         hpRate = 1.0f;
     }
-    // HPバーの背景
-    Utility::DrawQuad(
-        hpPos,
-        hpSize,
-        CVector4D(0.15f, 0.1f, 0.2f, 1.0f)
-    );
 
-    // 現在HPに応じた幅
-    float currentWidth = hpSize.x * hpRate;
+    // HPバー画像を描画
+    m_hpBarImg.Draw();
 
-    // 紫色のHPバー
+    // 画像の拡大率
+    float scale = 650.0f / 256.0f;
+
+    // 内側のゲージの範囲（元画像256×84を基準）
+    float innerLeft = 20.0f * scale;
+    float innerRight = 236.0f * scale;
+
+    float innerTop = 26.0f * scale;
+    float innerHeight = 32.0f * scale;
+
+    // HPが減った分の幅
+    float damageWidth =
+        (innerRight - innerLeft) * (1.0f - hpRate);
+
+    // 右側から暗くする
     Utility::DrawQuad(
-        hpPos,
-        CVector2D(currentWidth, hpSize.y),
-        CVector4D(0.65f, 0.2f, 0.9f, 1.0f)
+        CVector2D(
+            635.0f + innerLeft +
+            (innerRight - innerLeft) * hpRate,
+            80.0f + innerTop
+        ),
+        CVector2D(damageWidth, innerHeight),
+        CVector4D(0.15f, 0.1f, 0.2f, 0.9f)
     );
 }
 

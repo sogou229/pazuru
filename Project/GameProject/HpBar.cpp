@@ -10,19 +10,15 @@ HpBar::HpBar(bool isEnemy, int maxHp):Base(eType_HpBar)
     // HPバーのサイズ
     m_size = CVector2D(500, 30);
 
-    // 表示位置
     if (m_isEnemy)
     {
-        //m_img.Load("Image/EnemyHp.png");
-
-        m_img.SetSize(500, 180);
-        m_img.SetCenter(275, 90);
-        m_img.SetPos(CVector2D(960, 440));
-
+        // 敵HPバーはEnemyクラスで管理する
+        return;
     }
     else
     {
-        //m_img.Load("Image/PlayerHp.png");
+        // プレイヤーHPバー
+        m_img.Load("Image/PlayerHP.png");
 
         m_img.SetSize(500, 250);
         m_img.SetCenter(300, 300);
@@ -66,5 +62,10 @@ int HpBar::GetHp()
 // 描画処理
 void HpBar::Draw()
 {
-    //m_img.Draw();
+    if (m_isEnemy)
+    {
+        return;
+    }
+
+    m_img.Draw();
 }
