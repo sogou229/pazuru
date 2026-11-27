@@ -61,12 +61,32 @@ Game::Game() :Base(eType_Scene)
 
 	m_enemy = new Enemy(CVector2D(960, 540));
 
-	new HpBar(false, 100);
-	new HpBar(true, 100);
+	//new HpBar(false, 100);
+	//new HpBar(true, 100);
 }
 
 void Game::Update()
 {
+	//制限時間の処理
+	if (!m_isTimeUp)
+	{
+		m_remainingTime -= 1.0f / DEFAULT_FPS;
+
+		if (m_remainingTime <= 0.0f)
+		{
+			m_remainingTime = 0.0f;
+			m_isTimeUp = true;
+
+			// ドラッグを解除
+			m_isDragging = false;
+		}
+	}
+
+	//時間切れなら操作を停止
+	if (m_isTimeUp)
+	{
+		return;
+	}
 	// コンボタイマー
 	if (m_combo > 0)
 	{
@@ -228,15 +248,7 @@ void Game::Update()
 				multiplier = 1.5f;
 			}
 
-			// 最終ダメージ
-			damage = (int)(damage * multiplier);
-
-			// 敵にダメージ
-			if (m_enemy != nullptr)
-			{
-				m_enemy->Damage(damage);
-			}
-
+			
 			// スコア加算
 			AddScore((int)(score * multiplier));
 		}
@@ -334,6 +346,16 @@ void Game::Draw()
 	// スコア表示
 	FONT_T()->Draw(100, 100, 0, 0, 0, "SCORE:%d", m_score);
 
+	//残り時間表示
+	int remaining = (int)m_remainingTime;
+	FONT_T()->Draw(100, 200, 0, 0, 0, "TIME:%d", remaining);
+
+	//時間切れ表示
+	if (m_isTimeUp)
+	{
+		FONT_T()->Draw(850, 600, 255, 0, 0, "TIME UP!");
+	}
+
 	for (int y = 0; y < ROW; y++)
 	{
 		for (int x = 0; x < COL; x++)
@@ -353,9 +375,9 @@ void Game::Draw()
 			float tsumSize = 60.0f + (m_tsumCount[y][x] - 1) * 15.0f;
 
 			// 大きくなりすぎないように制限
-			if (tsumSize > 150.0f)
+			if (tsumSize > 200.0f)
 			{
-				tsumSize = 150.0f;
+				tsumSize = 200.0f;
 			}
 
 			switch (m_tsumType[y][x])

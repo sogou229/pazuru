@@ -13,7 +13,7 @@ class HpBar :public Base
 	CVector2D m_size;
 
 	CImage m_img;
-
+	CImage m_hpBarImg;
 public:
 	HpBar(bool isEnemy, int maxHp);
 

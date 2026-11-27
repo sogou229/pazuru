@@ -1,11 +1,12 @@
 #include "HpBar.h"
+#include "GLLibrary/Utility.h"
 
 HpBar::HpBar(bool isEnemy, int maxHp):Base(eType_HpBar)
 {
     m_isEnemy = isEnemy;
 
     m_maxHp = maxHp;
-    m_hp = maxHp;
+    m_hp = maxHp/2;
 
     // HPバーのサイズ
     m_size = CVector2D(500, 30);
@@ -20,8 +21,8 @@ HpBar::HpBar(bool isEnemy, int maxHp):Base(eType_HpBar)
         // プレイヤーHPバー
         m_img.Load("Image/PlayerHP.png");
 
-        m_img.SetSize(500, 250);
-        m_img.SetCenter(300, 300);
+        m_img.SetSize(400, 150);
+        m_img.SetCenter(256, 84);
         m_img.SetPos(CVector2D(960, 540));
     }
 }
@@ -62,10 +63,34 @@ int HpBar::GetHp()
 // 描画処理
 void HpBar::Draw()
 {
+    // 敵HPバーには何もしない
     if (m_isEnemy)
     {
         return;
     }
 
+    // HPバー画像を描画
     m_img.Draw();
+
+    // HPの割合を計算
+    float hpRate = (float)m_hp / m_maxHp;
+
+    // 減ったHPの幅を計算
+    float darkWidth = 400.0f * (1.0f - hpRate);
+
+    // 暗くする部分のサイズ
+    CVector2D darkSize(darkWidth, 150);
+
+    // 暗くする部分の位置
+    CVector2D darkPos(
+        760 + (400-darkWidth),
+        465
+    );
+
+    // 暗い色を重ねる
+    Utility::DrawQuad(
+        darkPos,
+        darkSize,
+        CVector4D(0, 0, 0, 0.8f)
+    );
 }

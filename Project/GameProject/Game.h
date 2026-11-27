@@ -9,6 +9,15 @@ class Game :public Base
 	//スコア
 	int m_score = 0;
 
+	//制限時間
+	float m_timeLimit = 30.0f;
+
+	//残り時間
+	float m_remainingTime = 30.0f;
+
+	//ゲーム終了判定
+	bool m_isTimeUp = false;
+
 	CImage m_桃太郎;
 	CImage m_イヌ;
 	CImage m_キジ;
