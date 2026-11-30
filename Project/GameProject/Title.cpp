@@ -5,6 +5,9 @@
 Title::Title():Base(eType_Scene)
 {
 	pushMouse = true;
+
+	//画面切り替え直後の誤操作を防ぐ
+	m_cnt = 5;
     
 	m_img=COPY_RESOURCE("Title",CImage);
 
@@ -15,6 +18,13 @@ Title::Title():Base(eType_Scene)
 }
 void Title::Update()
 {
+	//画面切り替え直後はクリックを受け付けない
+	if (m_cnt > 0)
+	{
+		m_cnt--;
+		return;
+	}
+
 	if (PUSH(CInput::eMouseL)) 
 	{
 		Base::KillAll();

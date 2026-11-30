@@ -5,7 +5,7 @@
 
 DifficultySelect::DifficultySelect() :Base(eType_Scene)
 {
-    m_img.Load("Image/難易度選択（仮）.png");
+    m_img.Load("Image/難易度選択.png");
 
     m_img.SetSize(1920, 1080);
     m_img.SetCenter(960, 540);

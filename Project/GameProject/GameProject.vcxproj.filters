@@ -26,6 +26,9 @@
     <ClInclude Include="CText.h">
       <Filter>Game</Filter>
     </ClInclude>
+    <ClInclude Include="Result.h">
+      <Filter>Game</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
@@ -51,6 +54,9 @@
       <Filter>Game</Filter>
     </ClCompile>
     <ClCompile Include="CText.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Result.cpp">
       <Filter>Game</Filter>
     </ClCompile>
   </ItemGroup>

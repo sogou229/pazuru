@@ -5,6 +5,7 @@
 #include"HpBar.h"
 #include<cstdlib>
 #include<ctime>
+#include"Result.h"
 //#include"GameClear.h"
 //#include"GameOver.h"
 
@@ -67,6 +68,29 @@ Game::Game() :Base(eType_Scene)
 
 void Game::Update()
 {
+	// カウントダウン処理
+	if (m_isCountingDown)
+	{
+		m_countdownTimer -= 1.0f / DEFAULT_FPS;
+
+		if (m_countdownTimer <= 0.0f)
+		{
+			m_countdownStep--;
+
+			// START!の表示が終わったらゲーム開始
+			if (m_countdownStep < 0)
+			{
+				m_isCountingDown = false;
+				m_remainingTime = m_timeLimit;
+			}
+			else
+			{
+				m_countdownTimer = 1.0f;
+			}
+		}
+
+		return;
+	}
 	//制限時間の処理
 	if (!m_isTimeUp)
 	{
@@ -79,14 +103,51 @@ void Game::Update()
 
 			// ドラッグを解除
 			m_isDragging = false;
+
+			//難易度ごとの目標スコア
+			int targetScore = 0;
+
+			//簡単
+			if (g_difficulty == eEasy)
+			{
+				targetScore = 3000;
+			}
+
+			//普通
+			else if (g_difficulty == eNormal)
+			{
+				targetScore = 5000;
+			}
+
+			//難しい
+			else if (g_difficulty == eHard)
+			{
+				targetScore = 8000;
+			}
+
+			//スコア判定
+			if (m_score >= targetScore)
+			{
+				m_isPlayerWin = true;
+			}
+			else
+			{
+				m_isPlayerWin = false;
+			}
 		}
 	}
 
 	//時間切れなら操作を停止
 	if (m_isTimeUp)
 	{
+		Base::KillAll();
+		new Result(m_score, m_isPlayerWin);
 		return;
 	}
+
+	//プレイヤーが勝利条件を満たしたか
+	//bool m_isPlayerWin = false;
+
 	// コンボタイマー
 	if (m_combo > 0)
 	{
@@ -346,10 +407,12 @@ void Game::Draw()
 	// スコア表示
 	FONT_T()->Draw(100, 100, 0, 0, 0, "SCORE:%d", m_score);
 
-	//残り時間表示
-	int remaining = (int)m_remainingTime;
-	FONT_T()->Draw(100, 200, 0, 0, 0, "TIME:%d", remaining);
-
+	//残り時間表示(カウントダウン終了後）
+	if (!m_isCountingDown)
+	{
+		int remaining = (int)m_remainingTime;
+		FONT_T()->Draw(100, 200, 0, 0, 0, "TIME:%d", remaining);
+	}
 	//時間切れ表示
 	if (m_isTimeUp)
 	{
@@ -417,6 +480,25 @@ void Game::Draw()
 					CVector2D(pos.x - tsumSize / 2, pos.y - tsumSize / 2),
 					CVector2D(tsumSize, tsumSize),
 					CVector4D(1, 1, 0, 0.4f));
+			}
+		}
+		// カウントダウン表示
+		if (m_isCountingDown)
+		{
+			//文字サイズを大きくする
+			FONT_T()->SetFontSize(50);
+
+			if (m_countdownStep >= 1)
+			{
+				FONT_T()->Draw(
+					900, 450, 255, 255, 0,
+					"%d", m_countdownStep);
+			}
+			else if (m_countdownStep == 0)
+			{
+				FONT_T()->Draw(
+					850, 450, 255, 255, 0,
+					"START!");
 			}
 		}
 	}

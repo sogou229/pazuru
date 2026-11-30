@@ -18,6 +18,14 @@ class Game :public Base
 	//ゲーム終了判定
 	bool m_isTimeUp = false;
 
+	//カウントダウン
+	int m_countdownStep = 3;
+	float m_countdownTimer = 1.0f;
+	bool m_isCountingDown = true;
+
+	//プレイヤー勝利判定
+	bool m_isPlayerWin = false;
+
 	CImage m_桃太郎;
 	CImage m_イヌ;
 	CImage m_キジ;
