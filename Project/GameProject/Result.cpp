@@ -73,15 +73,15 @@ void Result::Draw()
     {
         // GAME CLEAR（黄色・大きめ）
         FONT_T()->SetFontSize(80);
-        FONT_T()->Draw(800, 400, 1.0f, 0.85f, 0.2f, "GAME CLEAR!");
+        FONT_T()->Draw(720, 400, 1.0f, 0.85f, 0.2f, "GAME CLEAR!");
 
         // SCORE
         FONT_T()->SetFontSize(50);
-        FONT_T()->Draw(800, 500, 0.0f, 0.0f, 0.0f, "SCORE:%d", m_score);
+        FONT_T()->Draw(770, 500, 0.0f, 0.0f, 0.0f, "SCORE:%d", m_score);
 
         // タイトルへ
         FONT_T()->SetFontSize(35);
-        FONT_T()->Draw(800, 650, 0.7f, 0.9f, 1.0f, "CLICK TO TITLE");
+        FONT_T()->Draw(800, 650, 0.7f, 0.9f, 1.0f, "タイトルへ");
     }
     else
     {
