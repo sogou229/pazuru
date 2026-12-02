@@ -10,7 +10,7 @@ class Game :public Base
 	int m_score = 0;
 
 	//§ŒÀŠÔ
-	float m_timeLimit = 30.0f;
+	float m_timeLimit = 40.0f;
 
 	//c‚èŠÔ
 	float m_remainingTime = 30.0f;

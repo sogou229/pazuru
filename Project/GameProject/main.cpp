@@ -84,7 +84,10 @@ void Init(void)
 	CShader::GetInstance("SkinMesh");
 	CSound::GetInstance();
 	CLight::Init();
-
+	//BGM“Ç‚Ýž‚Ý
+	SOUND("BGM")->Load("Sound/BGM/maou_inst_short_19_12345.wav");
+	//BGMƒ‹[ƒvÄ¶
+	SOUND("BGM")->Play(true);
 
 	//-----------------------------------------------------
 	//‰Šú‰»‚Ì–½—ß‚ð‘‚­
