@@ -86,8 +86,23 @@ void Init(void)
 	CLight::Init();
 	//BGM読み込み
 	SOUND("BGM")->Load("Sound/BGM/maou_inst_short_19_12345.wav");
+
+	// BGM音量
+	SOUND("BGM")->Volume(0.13f);
+
+	// 左右の位置を中央にする
+	SOUND("BGM")->Pan(0.0f);
+
 	//BGMループ再生
 	SOUND("BGM")->Play(true);
+
+	//SE読み込み
+	SOUND("Start")->Load("Sound/SE/鬼スタート.wav");
+	SOUND("OniVoice")->Load("Sound/SE/鬼の声.wav");
+	SOUND("Connect")->Load("Sound/SE/繋ぐ音.wav");
+	SOUND("Erase")->Load("Sound/SE/消す音.wav");
+	SOUND("MomotaroVoice")->Load("Sound/SE/桃太郎の声.wav");
+	SOUND("Tap")->Load("Sound/SE/タップ音.wav");
 
 	//-----------------------------------------------------
 	//初期化の命令を書く
@@ -98,7 +113,7 @@ void Init(void)
 
 	new Title();
 	
-	ADD_RESOURCE("Enemy", CImage::CreateImage("Image/仮鬼.png"/*, Enemy::_anim_data, 128, 128*/));
+	ADD_RESOURCE("Enemy", CImage::CreateImage("Image/仮の鬼.png"/*, Enemy::_anim_data, 128, 128*/));
 
 
 

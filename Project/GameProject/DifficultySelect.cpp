@@ -40,6 +40,9 @@ void DifficultySelect::Update()
 		   mouse.y>=m_easyPos.y&&
 		   mouse.y<=m_easyPos.y+m_buttonSize.y)
         {
+            SOUND("Tap")->Volume(30.0f);
+            SOUND("Tap")->Play();
+
             g_difficulty = eEasy;
             Base::KillAll();
             new Game();
@@ -51,6 +54,9 @@ void DifficultySelect::Update()
             mouse.y >= m_normalPos.y &&
             mouse.y <= m_normalPos.y + m_buttonSize.y)
         {
+            SOUND("Tap")->Volume(30.0f);
+            SOUND("Tap")->Play();
+
             g_difficulty = eNormal;
             Base::KillAll();
             new Game();
@@ -62,6 +68,9 @@ void DifficultySelect::Update()
             mouse.y >= m_hardPos.y &&
             mouse.y <= m_hardPos.y + m_buttonSize.y)
         {
+            SOUND("Tap")->Volume(30.0f);
+            SOUND("Tap")->Play();
+
             g_difficulty = eHard;
             Base::KillAll();
             new Game();

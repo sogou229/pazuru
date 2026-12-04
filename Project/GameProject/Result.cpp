@@ -7,6 +7,20 @@ Result::Result(int score, bool isPlayerWin) :Base(eType_Scene)
 {
 	m_score = score;
 	m_isPlayerWin = isPlayerWin;
+
+    // 勝敗に応じてボイス再生
+    if (m_isPlayerWin)
+    {
+        // 桃太郎の勝利ボイス
+        SOUND("MomotaroVoice")->Volume(30.0f);
+        SOUND("MomotaroVoice")->Play();
+    }
+    else
+    {
+        // 鬼の勝利ボイス
+        SOUND("OniVoice")->Volume(30.0f);
+        SOUND("OniVoice")->Play();
+    }
 }
 
 void Result::Update()
@@ -23,6 +37,9 @@ void Result::Update()
         if (m_isPlayerWin)
         {
             m_isChangingScene = true;
+            SOUND("Tap")->Volume(30.0f);
+            SOUND("Tap")->Play();
+
             Base::KillAll();
             new Title();
         }
@@ -35,6 +52,9 @@ void Result::Update()
                 mouse.y <= 750)
             {
                 m_isChangingScene = true;
+                SOUND("Tap")->Volume(30.0f);
+                SOUND("Tap")->Play();
+
                 Base::KillAll();
                 new Game();
             }
@@ -46,6 +66,9 @@ void Result::Update()
                 mouse.y <= 750)
             {
                 m_isChangingScene = true;
+                SOUND("Tap")->Volume(30.0f);
+                SOUND("Tap")->Play();
+
                 Base::KillAll();
                 new Title();
             }
@@ -57,6 +80,9 @@ void Result::Update()
                 mouse.y <= 750)
             {
                 m_isChangingScene = true;
+                SOUND("Tap")->Volume(30.0f);
+                SOUND("Tap")->Play();
+
                 Base::KillAll();
                 new DifficultySelect();
             }

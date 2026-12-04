@@ -17,6 +17,12 @@ Game::Game() :Base(eType_Scene)
 	//スコア初期化
 	m_score = 0;
 
+	// 鬼ヶ島背景
+	m_islandImg.Load("Image/鬼ヶ島.png");
+	m_islandImg.SetSize(1000, 653);
+	m_islandImg.SetCenter(500, 280);
+	m_islandImg.SetPos(CVector2D(960, 250));
+
 	//盤面画像
 	m_img.Load("Image/盤面.png");
 
@@ -82,6 +88,10 @@ void Game::Update()
 			{
 				m_isCountingDown = false;
 				m_remainingTime = m_timeLimit;
+
+				//ゲーム開始音声
+				SOUND("Start")->Volume(30.0f);
+				SOUND("Start")->Play();
 			}
 			else
 			{
@@ -269,6 +279,10 @@ void Game::Update()
 		if (m_selectCount == 1)
 		{
 			int erasedCount = m_tsumCount[m_startY][m_startX];
+			
+			//消去音再生
+			SOUND("Erase")->Volume(30.0f);
+			SOUND("Erase")->Play();
 
 			// 基本スコア100点
 			int score = 1;
@@ -317,6 +331,9 @@ void Game::Update()
 		//２個以上つなげた
 		else if (m_selectCount >= 2)
 		{
+			//接続音再生
+			SOUND("Connect")->Volume(30.0f);
+			SOUND("Connect")->Play();
 			// 最後につないだ場所
 			int targetX = m_lastX;
 			int targetY = m_lastY;
@@ -388,6 +405,7 @@ void Game::Update()
 void Game::Draw()
 {
 	m_img.Draw();
+	m_islandImg.Draw();
 
 	//ツブの大きさ
 	float size = 60.0f;

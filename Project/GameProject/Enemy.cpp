@@ -7,9 +7,9 @@ Enemy::Enemy(const CVector2D& pos) : Base(eType_Enemy)
     // ‹S‚Ì‰æ‘œİ’è
     m_img = COPY_RESOURCE("Enemy", CImage);
 
-    m_img.SetCenter(150, 150);
-    m_img.SetSize(75, 75);
-    m_img.SetPos(CVector2D(960, 540));
+    m_img.SetCenter(300, 300);
+    m_img.SetSize(150, 150);
+    m_img.SetPos(CVector2D(1160, 760));
 }
 
 // XVˆ—

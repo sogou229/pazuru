@@ -27,6 +27,10 @@ void Title::Update()
 
 	if (PUSH(CInput::eMouseL)) 
 	{
+		//ƒ^ƒbƒv‰¹
+		SOUND("Tap")->Volume(30.0f);
+		SOUND("Tap")->Play();
+
 		Base::KillAll();
 		new DifficultySelect();
 	}
