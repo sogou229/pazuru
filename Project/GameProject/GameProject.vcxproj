@@ -22,10 +22,12 @@
     <ClInclude Include="Base\Base.h" />
     <ClInclude Include="CText.h" />
     <ClInclude Include="DifficultySelect.h" />
+    <ClInclude Include="Ending.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="Global.h" />
     <ClInclude Include="HpBar.h" />
+    <ClInclude Include="Movie.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Result.h" />
     <ClInclude Include="Title.h" />
@@ -34,10 +36,12 @@
     <ClCompile Include="Base\Base.cpp" />
     <ClCompile Include="CText.cpp" />
     <ClCompile Include="DifficultySelect.cpp" />
+    <ClCompile Include="Ending.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="HpBar.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Movie.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Result.cpp" />
     <ClCompile Include="Title.cpp" />
@@ -151,7 +155,7 @@
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>opengl32.lib;glfw.lib;glew.lib;glpng.lib;GLLibrary.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>opengl32.lib;glfw.lib;glew.lib;glpng.lib;GLLibrary.lib;%(AdditionalDependencies);mfreadwrite.lib;mfplat.lib;mfuuid.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(SolutionDir)lib\x64\$(Configuration);$(SolutionDir)lib\x64</AdditionalLibraryDirectories>
       <SubSystem>Console</SubSystem>
       <DelayLoadDLLs>%(DelayLoadDLLs)</DelayLoadDLLs>

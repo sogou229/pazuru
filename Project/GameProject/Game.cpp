@@ -6,6 +6,7 @@
 #include<cstdlib>
 #include<ctime>
 #include"Result.h"
+#include "Ending.h"
 //#include"GameClear.h"
 //#include"GameOver.h"
 
@@ -151,7 +152,8 @@ void Game::Update()
 	if (m_isTimeUp)
 	{
 		Base::KillAll();
-		new Result(m_score, m_isPlayerWin);
+		//new Result(m_score, m_isPlayerWin);
+		new Ending(m_score, m_isPlayerWin);
 		return;
 	}
 
