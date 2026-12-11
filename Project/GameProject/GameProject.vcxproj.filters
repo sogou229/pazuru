@@ -32,9 +32,6 @@
     <ClInclude Include="Ending.h">
       <Filter>Game</Filter>
     </ClInclude>
-    <ClInclude Include="Movie.h">
-      <Filter>Game</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
@@ -66,9 +63,6 @@
       <Filter>Game</Filter>
     </ClCompile>
     <ClCompile Include="Ending.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="Movie.cpp">
       <Filter>Game</Filter>
     </ClCompile>
   </ItemGroup>

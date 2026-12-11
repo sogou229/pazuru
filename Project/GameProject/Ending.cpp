@@ -3,49 +3,41 @@
 
 Ending::Ending(int score, bool isPlayerWin) :Base(eType_Scene)
 {
-	m_score = score;
-	m_isPlayerWin = isPlayerWin;
+    m_score = score;
+    m_isPlayerWin = isPlayerWin;
 
-	//演出時間を初期化
-	m_endingTimer = 0.0f;
+   
+    m_endingTimer = 0.0f;
+    m_isResultImg = false;
+
+    if (m_isPlayerWin)
+    {
+        // 桃太郎勝利：鬼が倒れている画像
+        m_resultImg.Load("Image/仮桃太郎勝利2.png");
+    }
+    else
+    {
+        // 鬼勝利：桃太郎が倒れている画像
+        m_resultImg.Load("Image/仮鬼勝利2.png");
+    }
+
+    m_resultImg.SetCenter(960, 540);
+    m_resultImg.SetSize(1920, 1080);
+    m_resultImg.SetPos(CVector2D(960, 540));
 }
 
 void Ending::Update()
 {
-	//演出時間を加算
-	m_endingTimer += 1.0f / DEFAULT_FPS;
-
-	// 5秒経過したらリザルトへ
-	if (m_endingTimer >= 2.0f)
-	{
-		Base::KillAll();
-		new Result(m_score, m_isPlayerWin);
-		return;
-	}
+    // 左クリックしたらリザルトへ移行
+    if (PUSH(CInput::eMouseL))
+    {
+        Base::KillAll();
+        new Result(m_score, m_isPlayerWin);
+    }
+   
 }
 
 void Ending::Draw()
 {
-    FONT_T()->SetFontSize(70);
-
-    if (m_isPlayerWin)
-    {
-        // 桃太郎の勝利演出
-        FONT_T()->Draw(
-            600, 400,
-            1.0f, 0.85f, 0.2f,
-            "MOMOTARO ATTACK!"
-        );
-    }
-    else
-    {
-        // 鬼の勝利演出
-        FONT_T()->Draw(
-            650, 400,
-            1.0f, 0.2f, 0.2f,
-            "ONI ATTACK!"
-        );
-    }
-
-    FONT_T()->SetFontSize(24);
+    m_resultImg.Draw();
 }

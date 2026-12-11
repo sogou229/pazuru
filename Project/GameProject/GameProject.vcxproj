@@ -27,7 +27,6 @@
     <ClInclude Include="Game.h" />
     <ClInclude Include="Global.h" />
     <ClInclude Include="HpBar.h" />
-    <ClInclude Include="Movie.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Result.h" />
     <ClInclude Include="Title.h" />
@@ -41,7 +40,6 @@
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="HpBar.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="Movie.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Result.cpp" />
     <ClCompile Include="Title.cpp" />

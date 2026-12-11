@@ -8,6 +8,8 @@ Result::Result(int score, bool isPlayerWin) :Base(eType_Scene)
 	m_score = score;
 	m_isPlayerWin = isPlayerWin;
 
+    m_isChangingScene = false;
+
     // 勝敗に応じてボイス再生
     if (m_isPlayerWin)
     {
@@ -25,6 +27,16 @@ Result::Result(int score, bool isPlayerWin) :Base(eType_Scene)
 
 void Result::Update()
 {
+    // Resultに入った直後は、クリックが離されるまで待つ
+    if (m_waitForClickRelease)
+    {
+        if (FREE(CInput::eMouseL))
+        {
+            m_waitForClickRelease = false;
+        }
+        return;
+    }
+
     // すでに画面遷移を開始していたら何もしない
     if (m_isChangingScene)
         return;
