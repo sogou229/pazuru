@@ -35,7 +35,7 @@ void Result::Update()
             m_waitForClickRelease = false;
         }
         return;
-    }
+    } 
 
     // ‚·‚Å‚É‰æ–Ê‘JˆÚ‚ðŠJŽn‚µ‚Ä‚¢‚½‚ç‰½‚à‚µ‚È‚¢
     if (m_isChangingScene)
